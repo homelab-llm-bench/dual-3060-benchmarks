@@ -24,28 +24,28 @@ Empty-response audited: the GSM8K runs below have 0/1319 and 0/30 empty generati
 
 | Benchmark | Model / quant | HW | Score | Raw |
 |---|---|---|---:|---|
-| IFEval (prompt strict) | Gyro-L 125B-A6B TQ3_0 | 2×3060 split | **87.25%** | [ifeval](results/gyro/ifeval) |
+| IFEval (prompt strict) | Qwen3.8-Flash-Next (125B-A6B, TQ3_0) | 2×3060 split | **87.25%** | [ifeval](results/flashnext/ifeval) |
 | IFEval (prompt strict) | Qwen4-35B-A3B Q4_K_M | 1×3060 + CPU-MOE | **74.12%** | [ifeval](results/qwen4/ifeval) |
-| HumanEval pass@1 | Gyro-L TQ3_0 | 2×3060 split | **97.56%** | [humaneval5](results/gyro/humaneval5) |
+| HumanEval pass@1 | Qwen3.8-Flash-Next TQ3_0 | 2×3060 split | **97.56%** | [humaneval5](results/flashnext/humaneval5) |
 | HumanEval pass@1 | Qwen4-35B-A3B Q4_K_M | 1×3060 + CPU-MOE | **91.46%** | [humaneval](results/qwen4/humaneval) |
 | GSM8K (strict-match 5-shot) | Qwen4-35B-A3B Q4_K_M | 1×3060 + CPU-MOE | **97.12%** (flex 97.04%) | [gsm8k-final](results/qwen4/gsm8k-final) · 0 empties · 0 failures |
-| GSM8K (5-shot) | Gyro-L TQ3_0 | 2×3060 split | **97.88%** (strict 97.65%) | [gsm8k-final2](results/gyro/gsm8k-final2) · 0 empties · 0 failures |
+| GSM8K (5-shot) | Qwen3.8-Flash-Next TQ3_0 | 2×3060 split | **97.88%** (strict 97.65%) | [gsm8k-final2](results/flashnext/gsm8k-final2) · 0 empties · 0 failures |
 
 ### Inference speed (measured, decode tok/s)
 
 | Model | Layout | tok/s (decode) | tok/s (prefill) |
 |---|---|---:|---:|
 | Qwen4-35B-A3B Q4_K_M | 1×3060 + CPU-MOE + PLE on SSD (43,339 rows/s) | 84–88 | ~500+ |
-| Gyro-L TQ3_0 108G GGUF | 2×3060 split + expert CPU pool (67 ms/round) | 34.9 (27.5 cold) | 130–134 |
+| Qwen3.8-Flash-Next TQ3_0 108G GGUF | 2×3060 split + expert CPU pool (67 ms/round) | 34.9 (27.5 cold) | 130–134 |
 
 ## Serve configurations (AI-generated, measured-kept)
 
 - [`serve-qwen4-t40.json`](configs/serve_configs_raw.json) — Qwen4: `--cpu-moe` (experts on CPU), PLE n-gram table streamed row-by-row from SSD, KV int8, MTP draft `blk.40`, loop adapter `loop_direct_t1` (thinking requests → 2-pass loop; non-thinking → stock), context 65,536.
-- Gyro-L: same file, split across both GPUs (dense+KV+MTP in VRAM, ~5.8 GB expert cache prefetched), context 262,144, `--kv k8v4`, spec 4 + MTP.
+- flashnext-L: same file, split across both GPUs (dense+KV+MTP in VRAM, ~5.8 GB expert cache prefetched), context 262,144, `--kv k8v4`, spec 4 + MTP.
 
 ## What this is / is not
 
-- **Measured on real hardware**: every JSON in `results/` is the untouched harness output; no cherry-picking beyond dataset completeness (Gyro GSM8K full excluded from this README until its finishing run lands).
+- **Measured on real hardware**: every JSON in `results/` is the untouched harness output; no cherry-picking beyond dataset completeness (flashnext GSM8K full excluded from this README until its finishing run lands).
 - **Not included**: speculative configurations, unmeasured quant ideas, anything that was not executed on the rig.
 
 ## Methodology notes (learned the hard way — read before copying numbers)

@@ -14,7 +14,7 @@
     "engine": "Strata 0.2.28 flash-next (CUDA 13.4, sm_86) + llama.cpp sm_86 fallback",
     "lm_eval": "0.4.13 (venv propio)",
     "serve": [
-      "serve-qwen38-gyro.json (Gyro-L TQ3_0, 2x3060 split, k8v4, MTP draft, 262k)",
+      "qwen38 flash-next server config (Qwen3.8-Flash-Next TQ3_0, 2x3060 split, k8v4, MTP draft, 262k)",
       "serve-qwen4-t40.json (Qwen4 35B-A3B Q4_K_M, 1x3060 + CPU-MOE, PLE SSD-streaming, 64k, loop_direct_t1)"
     ]
   }

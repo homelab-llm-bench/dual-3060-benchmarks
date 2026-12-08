@@ -1,8 +1,8 @@
 {
   "exe": "~/Strata-v028/engine/build-flashnext/strata",
   "args": [
-    "--pack", "~/Strata-mainline/pack-gyro-tq30",
-    "--native", "~/Strata-data/gyro/Qwen3.8-Flash-Next-Gyro-L-TQ3_0.gguf",
+    "--pack", "~/Strata-mainline/pack-flashnext-tq30",
+    "--native", "~/Strata-data/flashnext/Qwen3.8-Flash-Next-flashnext-L-TQ3_0.gguf",
     "--expert-profile", "~/Strata-v028/terminal/data/expert-profile.bin",
     "--expert-cache", "auto",
     "--prefill", "auto",
@@ -14,9 +14,9 @@
     "--vram-reserve-mib", "832"
   ],
   "cwd": "~/Strata-mainline",
-  "tokenizer": "~/Strata-mainline/pack-gyro-tq30/tokenizer",
-  "model_name": "gyro-l-strata-028",
-  "log": "~/Strata-mainline/serve-gyro-028.log",
+  "tokenizer": "~/Strata-mainline/pack-flashnext-tq30/tokenizer",
+  "model_name": "flashnext-l-strata-028",
+  "log": "~/Strata-mainline/serve-flashnext-028.log",
   "port": 8086,
   "gpu": [0, 1],
   "gpus_asked": true,
