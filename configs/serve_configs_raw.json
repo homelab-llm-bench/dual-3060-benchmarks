@@ -1,0 +1,49 @@
+{
+  "exe": "~/Strata-v028/engine/build-flashnext/strata",
+  "args": [
+    "--pack", "~/Strata-mainline/pack-gyro-tq30",
+    "--native", "~/Strata-data/gyro/Qwen3.8-Flash-Next-Gyro-L-TQ3_0.gguf",
+    "--expert-profile", "~/Strata-v028/terminal/data/expert-profile.bin",
+    "--expert-cache", "auto",
+    "--prefill", "auto",
+    "--spec", "4",
+    "--spec-min-p", "0.5",
+    "--mtp", "~/Strata-mainline/mtp-rt-02",
+    "--max-context", "262144",
+    "--kv", "k8v4",
+    "--vram-reserve-mib", "832"
+  ],
+  "cwd": "~/Strata-mainline",
+  "tokenizer": "~/Strata-mainline/pack-gyro-tq30/tokenizer",
+  "model_name": "gyro-l-strata-028",
+  "log": "~/Strata-mainline/serve-gyro-028.log",
+  "port": 8086,
+  "gpu": [0, 1],
+  "gpus_asked": true,
+  "host": "0.0.0.0",
+  "env": {
+    "STRATA_HC_Q8": "1",
+    "STRATA_RESIDENT_HEADROOM_GIB": "2",
+    "STRATA_DROP_CACHE_ON_EXIT": "1"
+  }
+}
+{
+ "loop_direct_t1": true,
+ "exe": "~/Strata-mainline/strata",
+ "args": ["--pack", "~/Strata-mainline/pack-qwen4-t40",
+          "--native", "~/Strata-data/qwen4/qwen4-trunk40-merged.gguf",
+          "--native-dense-gguf", "~/Strata-data/qwen4/qwen4-trunk40-merged.gguf",
+          "--ple-gguf", "~/Strata-data/qwen4/Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+          "--expert-profile", "~/Strata-mainline/profile-qwen4.bin",
+          "--expert-cache", "auto", "--prefill", "auto",
+          "--max-context", "65536", "--kv", "int8", "--spec", "2",
+          "--loop-adapter", "~/Strata-mainline/Qwen4-35B-A3B-Loop.safetensors", "--loop-passes", "2", "--loop-coda", "universal"],
+ "cwd": "~/Strata-mainline",
+ "tokenizer": "~/Strata-mainline/pack-qwen4-t40/tokenizer",
+ "model_name": "qwen4-strata-028",
+ "log": "~/Strata-mainline/serve-qwen4-t40.log",
+ "port": 8097,
+ "host": "127.0.0.1",
+ "gpu": [0],
+ "gpus": [0]
+}

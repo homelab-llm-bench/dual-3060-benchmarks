@@ -1,0 +1,4 @@
+# Plan interno de publicación — NO va al repo
+PUBLICACION.md
+*.tar.gz
+push.sh

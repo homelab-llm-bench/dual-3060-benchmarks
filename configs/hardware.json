@@ -1,0 +1,21 @@
+{
+  "hardware": {
+    "cpu": "AMD Ryzen 7 5700X (8C/16T, Zen3)",
+    "gpu": [
+      "NVIDIA GeForce RTX 3060 12GB GA106 (slot 0c:00.0)",
+      "NVIDIA GeForce RTX 3060 12GB GA106 (slot 0d:00.0)"
+    ],
+    "ram": "96 GB DDR4 (94 GiB visibles)",
+    "storage_model": "NVMe system + streaming disk (PLE experts)",
+    "plataforma": "AM5"
+  },
+  "software": {
+    "os_kernel": "Linux 6.x x86_64",
+    "engine": "Strata 0.2.28 flash-next (CUDA 13.4, sm_86) + llama.cpp sm_86 fallback",
+    "lm_eval": "0.4.13 (venv propio)",
+    "serve": [
+      "serve-qwen38-gyro.json (Gyro-L TQ3_0, 2x3060 split, k8v4, MTP draft, 262k)",
+      "serve-qwen4-t40.json (Qwen4 35B-A3B Q4_K_M, 1x3060 + CPU-MOE, PLE SSD-streaming, 64k, loop_direct_t1)"
+    ]
+  }
+}
